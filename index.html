@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayurvedic Disease Portal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(to bottom, #f5f1e6, #e8dcc8);
+            color: #2e3d2f;
+        }
+
+        /* INTRO */
+        .intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 60px auto 30px;
+            padding: 20px;
+        }
+
+        .main-title {
+            font-size: 46px;
+            letter-spacing: 4px;
+        }
+
+        .tagline {
+            font-size: 20px;
+            font-style: italic;
+            color: #5a7d5a;
+            margin-bottom: 25px;
+        }
+
+        /* DOSHA SECTION */
+        .dosha-section {
+            padding: 80px 20px;
+            background: url("Images/WithaniaFruit.jpg") no-repeat center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .dosha-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        .dosha-section * {
+            position: relative;
+        }
+
+        /* DOSHA CARDS */
+        .dosha-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .dosha-card {
+            width: 280px;
+            height: 360px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease;
+            background: white;
+            cursor: pointer;
+        }
+
+        .dosha-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .dosha-card img {
+            width: 100%;
+            height: 75%;
+            object-fit: cover;
+        }
+
+        .dosha-title {
+            text-align: center;
+            font-size: 22px;
+            padding: 15px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* INFO BOX */
+        #dosha-info-box {
+            display: none;
+            max-width: 800px;
+            margin: 50px auto 0;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- INTRO -->
+    <section class="intro">
+        <h1 class="main-title">AYURVEDA</h1>
+        <p class="tagline">The Science of Life and Balance</p>
+        <p>
+            Ayurveda is a 3,000-year-old system of natural healing that explains
+            health as harmony between body, mind, and nature. The three Doshas —
+            Vata, Pitta, and Kapha — govern all physiological and psychological
+            functions in the human body.
+        </p>
+    </section>
+
+    <!-- DOSHA SECTION -->
+    <section class="dosha-section">
+
+        <h2 style="text-align:center; margin-bottom:50px;">The Three Doshas</h2>
+
+        <div class="dosha-container">
+
+            <!-- VATA -->
+            <div class="dosha-card" onclick="showDosha('vata')">
+                <img src="Images/VATA.jpg" alt="Vata">
+                <div class="dosha-title">VATA</div>
+            </div>
+
+            <!-- PITTA -->
+            <div class="dosha-card" onclick="showDosha('pitta')">
+                <img src="Images/PITTA.jpg" alt="Pitta">
+                <div class="dosha-title">PITTA</div>
+            </div>
+
+            <!-- KAPHA -->
+            <div class="dosha-card" onclick="showDosha('kapha')">
+                <img src="Images/Kapha.jpg" alt="Kapha">
+                <div class="dosha-title">KAPHA</div>
+            </div>
+
+        </div>
+
+        <!-- INFORMATION BOX -->
+        <div id="dosha-info-box">
+            <h3 id="dosha-title-text"></h3>
+            <p id="dosha-content-text"></p>
+        </div>
+
+    </section>
+
+    <script>
+        function showDosha(type) {
+
+            const box = document.getElementById("dosha-info-box");
+            const title = document.getElementById("dosha-title-text");
+            const content = document.getElementById("dosha-content-text");
+
+            if (type === "vata") {
+                title.innerText = "Vata Dosha";
+                content.innerHTML =
+                    "<b>Elements:</b> Air + Space<br><br>" +
+                    "<b>Functions:</b> Movement, breathing, circulation, nervous system.<br><br>" +
+                    "<b>Imbalance:</b> Anxiety, dryness, insomnia, joint pain.<br><br>" +
+                    "<b>Healing:</b> Warm foods, grounding routine, oil therapies.";
+            }
+
+            if (type === "pitta") {
+                title.innerText = "Pitta Dosha";
+                content.innerHTML =
+                    "<b>Elements:</b> Fire + Water<br><br>" +
+                    "<b>Functions:</b> Digestion, metabolism, hormones.<br><br>" +
+                    "<b>Imbalance:</b> Acidity, anger, inflammation, skin issues.<br><br>" +
+                    "<b>Healing:</b> Cooling foods, stress reduction, detox.";
+            }
+
+            if (type === "kapha") {
+                title.innerText = "Kapha Dosha";
+                content.innerHTML =
+                    "<b>Elements:</b> Earth + Water<br><br>" +
+                    "<b>Functions:</b> Immunity, stability, structure.<br><br>" +
+                    "<b>Imbalance:</b> Weight gain, sluggishness, congestion.<br><br>" +
+                    "<b>Healing:</b> Exercise, light diet, stimulation therapies.";
+            }
+
+            box.style.display = "block";
+
+            // Auto scroll to info box
+            box.scrollIntoView({ behavior: "smooth" });
+        }
+    </script>
+
+</body>
+
+</html>
